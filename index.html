@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punom's Rannaghor | পুনমের রান্নাঘর — Dortmund South Asian Takeaway</title>
+  <meta name="description" content="Authentic Bangladeshi, Indian, Pakistani & Sri Lankan homemade takeaway in Dortmund. 100% Halal, Student-Friendly Prices (€), TU Dortmund & Dorm Delivery." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (English) + Hind Siliguri (Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons for crisp UI icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bvbYellow: '#FDE100',
+            bvbAmber: '#F59E0B',
+            charcoal: '#18181B',
+            terracotta: '#D94E1F',
+            bdGreen: '#006A4E',
+            bdRed: '#F42A41',
+            cream: '#FFFDF7',
+            warmSand: '#FEF6E4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bangla: ['"Hind Siliguri"', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 10px 30px -5px rgba(24, 24, 27, 0.08)',
+            'pop': '0 6px 0 0 #18181B',
+            'pop-sm': '0 3px 0 0 #18181B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #18181B;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-bangla {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* Traditional Bangladeshi Alpana / Rickshaw-art inspired geometric border pattern */
+    .alpana-border {
+      background-image: 
+        radial-gradient(circle at 12px 12px, #FDE100 4px, transparent 5px),
+        radial-gradient(circle at 36px 12px, #F42A41 4px, transparent 5px),
+        radial-gradient(circle at 60px 12px, #006A4E 4px, transparent 5px);
+      background-size: 72px 24px;
+      background-repeat: repeat-x;
+    }
+
+    .alpana-divider {
+      height: 14px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #006A4E,
+        #006A4E 12px,
+        #FDE100 12px,
+        #FDE100 24px,
+        #D94E1F 24px,
+        #D94E1F 36px,
+        #18181B 36px,
+        #18181B 48px
+      );
+    }
+
+    /* Tactile Neo-Desi Button Micro-interactions */
+    .btn-tactile {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-tactile:hover {
+      transform: translateY(-2px);
+    }
+    .btn-tactile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 #18181B;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF6E4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D94E1F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #006A4E;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bvbYellow selection:text-charcoal">
+
+  <!-- Top Dortmund + BD Festive Strip -->
+  <div class="bg-charcoal text-bvbYellow text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide border-b-2 border-bvbYellow">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-bdRed animate-ping"></span>
+        <span data-i18n="topBannerHalal">100% Halal Homemade Kitchen • Dortmund</span>
+      </span>
+      <span class="hidden sm:inline text-zinc-500">|</span>
+      <span class="text-white" data-i18n="topBannerPromo">🎓 Student Code: <strong class="text-bvbYellow bg-zinc-800 px-2 py-0.5 rounded border border-bvbYellow/40">TUDORTMUND</strong> (10% OFF)</span>
+      <span class="hidden md:inline text-zinc-500">|</span>
+      <span class="hidden md:inline text-emerald-300" data-i18n="topBannerDelivery">Free Dorm Delivery on Orders €15+</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-charcoal shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2">
+        
+        <!-- Brand Identity (Always displays both English & Bengali brand name) -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-bdGreen border-2 border-charcoal shadow-pop-sm flex items-center justify-center relative overflow-hidden group-hover:rotate-3 transition-transform">
+            <!-- Traditional Pot / Sun Motif -->
+            <div class="w-7 h-7 rounded-full bg-bdRed flex items-center justify-center border border-bvbYellow">
+              <span class="text-bvbYellow font-bangla font-bold text-lg leading-none">পু</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg sm:text-xl tracking-tight text-charcoal leading-none">Punom's Rannaghor</span>
+            </div>
+            <div class="font-bangla font-bold text-base sm:text-lg text-terracotta leading-tight mt-0.5">
+              পুনমের রান্নাঘর <span class="text-xs font-sans font-semibold text-bdGreen bg-emerald-100 px-1.5 py-0.5 rounded-md ml-1">Dortmund</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 font-semibold text-sm text-charcoal">
+          <a href="#menu-section" class="hover:text-terracotta transition-colors" data-i18n="navMenu">Menu & Prices</a>
+          <a href="#combos-banner" class="hover:text-terracotta transition-colors" data-i18n="navCombos">Student Combos</a>
+          <a href="#delivery-zones" class="hover:text-terracotta transition-colors" data-i18n="navDelivery">Dortmund Delivery</a>
+          <a href="#contact-footer" class="hover:text-terracotta transition-colors" data-i18n="navContact">Hours & Contact</a>
+        </nav>
+
+        <!-- Action Controls: Language Toggle, Call Now, Cart -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Language Toggle Pill -->
+          <button id="lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch Language"
+            class="btn-tactile flex items-center gap-1.5 px-3 py-2 rounded-xl bg-warmSand border-2 border-charcoal shadow-pop-sm text-xs sm:text-sm font-bold text-charcoal hover:bg-bvbYellow">
+            <i class="ph-bold ph-translate text-base text-terracotta"></i>
+            <span id="lang-label">বাংলা</span>
+          </button>
+
+          <!-- Direct Call Now Button (Desktop & Tablet) -->
+          <a href="tel:+491701234567" onclick="showToast(currentLang === 'en' ? 'Calling Punom\'s Rannaghor (+49 170 1234567)...' : 'পুনমের রান্নাঘরে কল করা হচ্ছে (+49 170 1234567)...')"
+            class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bdGreen text-white border-2 border-charcoal shadow-pop-sm text-sm font-bold hover:bg-emerald-800">
+            <i class="ph-fill ph-phone-call text-bvbYellow text-base animate-pulse"></i>
+            <span data-i18n="btnCallNow">Call Now</span>
+          </a>
+
+          <!-- Cart Trigger Button -->
+          <button onclick="toggleCart(true)"
+            class="btn-tactile relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-bvbYellow text-charcoal border-2 border-charcoal shadow-pop-sm text-sm font-extrabold hover:bg-amber-300">
+            <i class="ph-fill ph-shopping-bag-open text-lg"></i>
+            <span class="hidden md:inline" data-i18n="btnCart">My Order</span>
+            <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-bdRed text-white border border-charcoal">
+              0
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Dortmund Yellow/Charcoal + Bangladeshi Festive Warmth -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-warmSand via-cream to-amber-100/70 pt-8 pb-14 sm:pt-12 sm:pb-20 border-b-2 border-charcoal">
+    <!-- Decorative Rickshaw-Art / Alpana Top Accent -->
+    <div class="alpana-border h-6 w-full opacity-80 mb-6"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Community Badge -->
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-charcoal text-bvbYellow text-xs sm:text-sm font-bold shadow-sm">
+            <span>🇧🇩</span><span>🇮🇳</span><span>🇵🇰</span><span>🇱🇰</span>
+            <span data-i18n="heroBadge">For Desi Students & Families in Dortmund</span>
+          </div>
+
+          <!-- Bilingual Hero Headline -->
+          <div class="space-y-2">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.12]">
+              <span data-i18n="heroTitleMain">Taste of Home in the Heart of Dortmund</span>
+            </h1>
+            <p class="font-bangla text-2xl sm:text-3xl font-bold text-terracotta">
+              ডর্টমুন্ডের বুকে মায়ের হাতের ঘরের স্বাদ • পুনমের রান্নাঘর
+            </p>
+          </div>
+
+          <p class="text-base sm:text-lg text-zinc-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="heroSubtitle">
+            Craving authentic Bangladeshi Beef Biryani, Tehari, Shorshe Ilish, Rui Fish Bhuna, Bhorta-Bhat, crispy Singara, or hot Jilapi after lectures at TU Dortmund? Freshly cooked daily with 100% Halal ingredients at student-friendly Euro prices.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#menu-section"
+              class="btn-tactile w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-terracotta text-white border-2 border-charcoal shadow-pop text-base sm:text-lg font-extrabold hover:bg-orange-700">
+              <i class="ph-fill ph-fork-knife text-xl text-bvbYellow"></i>
+              <span data-i18n="heroCtaOrder">Order Now (Menu & Prices)</span>
+            </a>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <a href="tel:+491701234567"
+                class="btn-tactile flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-bvbYellow text-charcoal border-2 border-charcoal shadow-pop text-base sm:text-lg font-extrabold hover:bg-amber-300">
+                <i class="ph-fill ph-phone-call text-xl text-bdGreen"></i>
+                <span data-i18n="heroCtaCall">Call Now</span>
+              </a>
+              <button onclick="copyPhoneNumber()" title="Copy Phone / WhatsApp Number"
+                class="btn-tactile p-4 rounded-2xl bg-white text-charcoal border-2 border-charcoal shadow-pop hover:bg-emerald-50">
+                <i class="ph-bold ph-copy text-xl text-bdGreen"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="bg-white/90 border-2 border-charcoal rounded-2xl p-3 text-center shadow-sm">
+              <div class="text-xl mb-0.5">🕌</div>
+              <div class="font-extrabold text-xs sm:text-sm text-charcoal" data-i18n="trustHalal">100% Halal</div>
+              <div class="text-[11px] text-zinc-500" data-i18n="trustHalalSub">Certified Meat</div>
+            </div>
+            <div class="bg-white/90 border-2 border-charcoal rounded-2xl p-3 text-center shadow-sm">
+              <div class="text-xl mb-0.5">🎓</div>
+              <div class="font-extrabold text-xs sm:text-sm text-charcoal" data-i18n="trustStudent">From €5.50</div>
+              <div class="text-[11px] text-zinc-500" data-i18n="trustStudentSub">Student Budget</div>
+            </div>
+            <div class="bg-white/90 border-2 border-charcoal rounded-2xl p-3 text-center shadow-sm">
+              <div class="text-xl mb-0.5">🚲</div>
+              <div class="font-extrabold text-xs sm:text-sm text-charcoal" data-i18n="trustDorm">TU Dorm Drop</div>
+              <div class="text-[11px] text-zinc-500" data-i18n="trustDormSub">Barop & Eichlinghofen</div>
+            </div>
+            <div class="bg-white/90 border-2 border-charcoal rounded-2xl p-3 text-center shadow-sm">
+              <div class="text-xl mb-0.5">🍲</div>
+              <div class="font-extrabold text-xs sm:text-sm text-charcoal" data-i18n="trustFresh">Cooked Daily</div>
+              <div class="text-[11px] text-zinc-500" data-i18n="trustFreshSub">Zero Frozen Curries</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Decorative Dortmund Yellow Backdrop Card -->
+            <div class="absolute -inset-2 bg-bvbYellow rounded-3xl border-2 border-charcoal rotate-2"></div>
+            <div class="absolute -inset-2 bg-bdGreen rounded-3xl border-2 border-charcoal -rotate-2 opacity-90"></div>
+            
+            <!-- Main Featured Feast Card -->
+            <div class="relative bg-cream rounded-3xl border-2 border-charcoal p-5 sm:p-6 shadow-pop">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-bdRed text-white text-xs font-extrabold uppercase tracking-wider">
+                  🔥 <span data-i18n="heroCardBadge">Today's Kitchen Special</span>
+                </span>
+                <span class="font-extrabold text-sm text-bdGreen bg-emerald-100 px-2.5 py-1 rounded-lg border border-bdGreen/30">
+                  Dortmund • 44227
+                </span>
+              </div>
+
+              <!-- Appetizing Illustrated Feast Display -->
+              <div class="relative rounded-2xl overflow-hidden border-2 border-charcoal bg-gradient-to-br from-amber-500 via-terracotta to-bdRed p-6 text-white text-center">
+                <div class="text-6xl sm:text-7xl mb-3 drop-shadow-md">🍛🐟🥨</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold" data-i18n="heroSpecialTitle">Dhakaiya Beef Biryani, Fish & Singara-Jilapi</h2>
+                <p class="font-bangla text-lg text-bvbYellow font-semibold mt-0.5">বিফ বিরিয়ানি, সর্ষে ইলিশ, সিঙ্গারা ও গরম জিলাপি</p>
+                <div class="mt-4 inline-flex items-center gap-2 bg-charcoal/90 text-bvbYellow px-4 py-1.5 rounded-full text-sm font-bold border border-bvbYellow/40">
+                  <span>Starts at €2.50</span>
+                  <span>•</span>
+                  <span data-i18n="heroSpecialNote">Hot Takeaway & Delivery</span>
+                </div>
+              </div>
+
+              <!-- Quick Student Combo Preview -->
+              <div class="mt-4 space-y-2.5">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-warmSand border border-charcoal/20">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🍛</span>
+                    <div>
+                      <div class="font-bold text-sm text-charcoal" data-i18n="quickItem1">Old Dhaka Beef Biryani & Borhani</div>
+                      <div class="text-xs text-zinc-600 font-bangla">পুরান ঢাকার বিফ বিরিয়ানি ও বোরহানি</div>
+                    </div>
+                  </div>
+                  <button onclick="quickAddById('beef-biryani')" class="px-3 py-1.5 rounded-lg bg-charcoal text-bvbYellow text-xs font-extrabold hover:bg-terracotta hover:text-white transition-colors">
+                    + €8.50
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl bg-warmSand border border-charcoal/20">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🐟</span>
+                    <div>
+                      <div class="font-bold text-sm text-charcoal" data-i18n="quickItem2">Rui Fish Bhuna & Bhorta-Bhat</div>
+                      <div class="text-xs text-zinc-600 font-bangla">রুই মাছ ভুনা, ডাল, আলু ভর্তা ও ভাত</div>
+                    </div>
+                  </div>
+                  <button onclick="quickAddById('rui-fish-bhuna')" class="px-3 py-1.5 rounded-lg bg-charcoal text-bvbYellow text-xs font-extrabold hover:bg-terracotta hover:text-white transition-colors">
+                    + €8.20
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Festive Divider -->
+  <div class="alpana-divider border-b-2 border-charcoal"></div>
+
+  <!-- Student Combos & Weekly Deals Strip -->
+  <section id="combos-banner" class="py-10 bg-charcoal text-white border-b-2 border-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-bvbYellow text-xs font-extrabold uppercase tracking-widest" data-i18n="comboEyebrow">TU Dortmund & FH Dortmund Student Deals</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <span data-i18n="comboHeading">Semester Saver Meal Boxes</span>
+            <span class="font-bangla text-bvbYellow text-xl sm:text-2xl ml-2">• স্টুডেন্ট কম্বো অফার</span>
+          </h2>
+        </div>
+        <div class="bg-zinc-800 border border-bvbYellow/50 rounded-xl px-4 py-2.5 text-xs sm:text-sm flex items-center gap-2">
+          <i class="ph-fill ph-ticket text-bvbYellow text-lg"></i>
+          <span data-i18n="comboPromoHint">Use code <strong class="text-bvbYellow">TUDORTMUND</strong> in cart for 10% off!</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Combo 1 -->
+        <div class="rounded-2xl bg-zinc-900 border-2 border-bvbYellow/70 p-5 flex flex-col justify-between hover:border-bvbYellow transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-bvbYellow text-charcoal text-xs font-extrabold">BESTSELLER</span>
+              <span class="text-xl font-extrabold text-bvbYellow">€5.50</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="combo1Title">Bangla Student Comfort Thali</h3>
+            <p class="font-bangla text-sm text-amber-300 mb-2">স্টুডেন্ট কমফোর্ট থালি (ভাত + ডাল + ২ ভর্তা + ডিম ভুনা)</p>
+            <p class="text-xs text-zinc-400 leading-relaxed" data-i18n="combo1Desc">Steamed Miniket rice, thick masoor dal, spicy mashed potato (Aloo Bhorta), brinjal bhorta, and masala egg curry.</p>
+          </div>
+          <button onclick="quickAddById('student-thali')" class="btn-tactile mt-4 w-full py-2.5 rounded-xl bg-bvbYellow text-charcoal font-extrabold text-sm flex items-center justify-center gap-2">
+            <i class="ph-bold ph-plus-circle text-base"></i>
+            <span data-i18n="addComboBtn">Add Thali to Order</span>
+          </button>
+        </div>
+
+        <!-- Combo 2 -->
+        <div class="rounded-2xl bg-zinc-900 border-2 border-emerald-500/60 p-5 flex flex-col justify-between hover:border-emerald-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-bdGreen text-white text-xs font-extrabold">BEEF & FISH</span>
+              <span class="text-xl font-extrabold text-emerald-400">€8.50</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="combo2Title">Old Dhaka Beef Biryani Box</h3>
+            <p class="font-bangla text-sm text-emerald-300 mb-2">পুরান ঢাকার বিফ বিরিয়ানি + ডিম + বোরহানি</p>
+            <p class="text-xs text-zinc-400 leading-relaxed" data-i18n="combo2Desc">Fragrant Chinigura rice slow-cooked with tender halal beef chunks, spiced potato, boiled egg & mint Borhani.</p>
+          </div>
+          <button onclick="quickAddById('beef-biryani')" class="btn-tactile mt-4 w-full py-2.5 rounded-xl bg-bdGreen text-white font-extrabold text-sm flex items-center justify-center gap-2 border border-emerald-400">
+            <i class="ph-bold ph-plus-circle text-base"></i>
+            <span data-i18n="addComboBtn">Add Box to Order</span>
+          </button>
+        </div>
+
+        <!-- Combo 3 -->
+        <div class="rounded-2xl bg-zinc-900 border-2 border-terracotta/70 p-5 flex flex-col justify-between hover:border-terracotta transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-terracotta text-white text-xs font-extrabold">ADDA & SWEETS</span>
+              <span class="text-xl font-extrabold text-orange-400">€6.50</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white" data-i18n="combo3Title">Singara, Jilapi & Cha Adda Box</h3>
+            <p class="font-bangla text-sm text-orange-300 mb-2">গরম সিঙ্গারা, মচমচে জিলাপি, ফুচকা ও মসলা চা</p>
+            <p class="text-xs text-zinc-400 leading-relaxed" data-i18n="combo3Desc">2 Crispy Aloo Singaras, 3 Golden Jilapis, 6 Fuchkas with tamarind water & 1 cup hot Elaichi Masala Chai.</p>
+          </div>
+          <button onclick="quickAddById('adda-snack-box')" class="btn-tactile mt-4 w-full py-2.5 rounded-xl bg-terracotta text-white font-extrabold text-sm flex items-center justify-center gap-2">
+            <i class="ph-bold ph-plus-circle text-base"></i>
+            <span data-i18n="addComboBtn">Add Box to Order</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Menu & Price List Section -->
+  <section id="menu-section" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header + Search -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-bdGreen text-xs font-extrabold border border-bdGreen/30 mb-2">
+          <i class="ph-fill ph-sparkle"></i>
+          <span data-i18n="menuEyebrow">Freshly Prepared Daily • Transparent Euro (€) Prices</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal">
+          <span data-i18n="menuHeading">Takeaway Menu & Price List</span>
+          <span class="block sm:inline font-bangla text-2xl sm:text-3xl text-terracotta sm:ml-2">• আজকের মেনু ও মূল্য তালিকা</span>
+        </h2>
+      </div>
+
+      <!-- Search & Dietary Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+        <div class="relative flex-1 sm:w-72">
+          <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-lg"></i>
+          <input type="text" id="menu-search" oninput="filterMenu()"
+            placeholder="Search Beef Biryani, Ilish, Rui, Singara, Jilapi..."
+            class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border-2 border-charcoal text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bvbYellow" />
+        </div>
+        <button id="veg-only-btn" onclick="toggleVegFilter()"
+          class="px-4 py-3 rounded-xl bg-white border-2 border-charcoal text-sm font-bold text-charcoal flex items-center justify-center gap-2 hover:bg-emerald-50 transition-colors">
+          <span class="w-3 h-3 rounded-full bg-bdGreen inline-block"></span>
+          <span data-i18n="filterVeg">Veg Only</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+      <!-- Dynamically populated by JS -->
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Dynamically populated by JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-menu-state" class="hidden text-center py-14 bg-warmSand rounded-3xl border-2 border-dashed border-charcoal/40">
+      <div class="text-5xl mb-3">🍲</div>
+      <h3 class="text-xl font-extrabold text-charcoal" data-i18n="emptySearchTitle">No matching dishes found</h3>
+      <p class="text-sm text-zinc-600 mt-1" data-i18n="emptySearchSub">Try searching for Beef Biryani, Ilish, Rui Fish, Singara, Jilapi, or reset filters.</p>
+      <button onclick="resetFilters()" class="btn-tactile mt-4 px-5 py-2.5 rounded-xl bg-bvbYellow border-2 border-charcoal font-extrabold text-sm">
+        <span data-i18n="resetFiltersBtn">Show All Dishes</span>
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Dortmund Student Delivery Zones & Pickup Info -->
+  <section id="delivery-zones" class="py-12 sm:py-16 bg-warmSand border-y-2 border-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="px-3 py-1 rounded-full bg-bvbYellow text-charcoal border border-charcoal text-xs font-extrabold uppercase">
+          📍 Dortmund Coverage
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-3">
+          <span data-i18n="deliveryHeading">Campus & Dormitory Delivery Zones</span>
+        </h2>
+        <p class="font-bangla text-xl font-bold text-terracotta mt-1">
+          টিইউ ডর্টমুন্ড ক্যাম্পাস ও স্টুডেন্ট ডর্মে ডেলিভারি সুবিধা
+        </p>
+        <p class="text-sm sm:text-base text-zinc-700 mt-2" data-i18n="deliverySub">
+          We deliver hot takeaway boxes directly to major student dormitories and neighborhoods across Dortmund, or you can pick up fresh near Barop / TU Dortmund.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border-2 border-charcoal p-5 shadow-pop-sm">
+          <div class="w-10 h-10 rounded-xl bg-bvbYellow border border-charcoal flex items-center justify-center font-extrabold text-charcoal mb-3">01</div>
+          <h3 class="font-extrabold text-lg text-charcoal">TU Dortmund & Eichlinghofen</h3>
+          <p class="text-xs font-bold text-bdGreen mt-0.5">PLZ 44227 • €1.50 Delivery (Free €15+)</p>
+          <p class="text-xs text-zinc-600 mt-2" data-i18n="zone1Desc">Meitnerweg, Vogelpothsweg, Emil-Figge-Straße & student dormitories.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-charcoal p-5 shadow-pop-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-200 border border-charcoal flex items-center justify-center font-extrabold text-charcoal mb-3">02</div>
+          <h3 class="font-extrabold text-lg text-charcoal">Barop & Hombruch</h3>
+          <p class="text-xs font-bold text-bdGreen mt-0.5">PLZ 44225 • €1.50 Delivery (Free €15+)</p>
+          <p class="text-xs text-zinc-600 mt-2" data-i18n="zone2Desc">Fast delivery near Barop Parkhaus, Hombruch Marktplatz & S-Bahn stops.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-charcoal p-5 shadow-pop-sm">
+          <div class="w-10 h-10 rounded-xl bg-orange-200 border border-charcoal flex items-center justify-center font-extrabold text-charcoal mb-3">03</div>
+          <h3 class="font-extrabold text-lg text-charcoal">Dortmund Hbf & Innenstadt</h3>
+          <p class="text-xs font-bold text-terracotta mt-0.5">PLZ 44135–44147 • €2.50 Delivery</p>
+          <p class="text-xs text-zinc-600 mt-2" data-i18n="zone3Desc">City Center, Kampstraße, Kreuzviertel, Möllerbrücke & Nordstadt.</p>
+        </div>
+
+        <div class="bg-charcoal text-white rounded-2xl border-2 border-charcoal p-5 shadow-pop-sm">
+          <div class="w-10 h-10 rounded-xl bg-bdRed text-white border border-white/30 flex items-center justify-center font-extrabold mb-3">
+            <i class="ph-fill ph-storefront text-xl"></i>
+          </div>
+          <h3 class="font-extrabold text-lg text-bvbYellow" data-i18n="zone4Title">Self-Pickup (Free)</h3>
+          <p class="text-xs font-bold text-emerald-300 mt-0.5">An der Palmweide / Barop, 44227 Dortmund</p>
+          <p class="text-xs text-zinc-300 mt-2" data-i18n="zone4Desc">Pick up your hot meal directly from our kitchen within 20–25 mins of ordering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Direct Contact Section -->
+  <footer id="contact-footer" class="bg-charcoal text-zinc-300 pt-12 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-zinc-800">
+        
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-bdGreen border border-bvbYellow flex items-center justify-center">
+              <span class="text-bvbYellow font-bangla font-bold text-lg">পু</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-lg text-white">Punom's Rannaghor</div>
+              <div class="font-bangla font-bold text-base text-bvbYellow">পুনমের রান্নাঘর • ডর্টমুন্ড</div>
+            </div>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="footerAbout">
+            Homemade Bangladeshi, Indian, Pakistani & Sri Lankan takeaway kitchen serving students and families in Dortmund with love, hygiene, and authentic spices.
+          </p>
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-400">
+            <i class="ph-fill ph-seal-check text-base"></i>
+            <span>100% Halal Ingredients • Freshly Cooked Daily</span>
+          </div>
+        </div>
+
+        <!-- Kitchen Hours -->
+        <div class="space-y-3">
+          <h4 class="font-extrabold text-white text-base uppercase tracking-wider" data-i18n="footerHoursTitle">Kitchen & Takeaway Hours</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="flex justify-between border-b border-zinc-800 pb-1.5">
+              <span data-i18n="hoursMonFri">Mon – Fri (Lunch & Dinner)</span>
+              <span class="font-bold text-bvbYellow">12:00 – 22:00</span>
+            </li>
+            <li class="flex justify-between border-b border-zinc-800 pb-1.5">
+              <span data-i18n="hoursSatSun">Sat – Sun (Weekend Feast)</span>
+              <span class="font-bold text-bvbYellow">13:00 – 22:30</span>
+            </li>
+            <li class="flex justify-between text-xs text-emerald-300 pt-1">
+              <span data-i18n="hoursKacchi">Friday Special Kacchi Pre-order:</span>
+              <span class="font-bold">Before 13:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact & Call Now -->
+        <div class="space-y-3">
+          <h4 class="font-extrabold text-white text-base uppercase tracking-wider" data-i18n="footerContactTitle">Order by Phone or WhatsApp</h4>
+          <p class="text-xs text-zinc-400" data-i18n="footerContactSub">Need catering for a student gathering, Eid, Puja, or birthday in Dortmund? Call us directly!</p>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 pt-1">
+            <a href="tel:+491701234567" class="btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-bvbYellow text-charcoal font-extrabold text-sm">
+              <i class="ph-fill ph-phone-call text-lg"></i>
+              <span>+49 170 1234567 (Call Now)</span>
+            </a>
+            <button onclick="openDirectWhatsApp()" class="btn-tactile inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-bdGreen text-white font-extrabold text-sm border border-emerald-400/50">
+              <i class="ph-fill ph-whatsapp-logo text-lg text-bvbYellow"></i>
+              <span>WhatsApp Quick Chat</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Punom's Rannaghor (পুনমের রান্নাঘর) • Dortmund, Germany. MVP Demo Storefront.</p>
+        <p>Made with ❤️ for South Asian Students in Dortmund 🇧🇩 🇮🇳 🇵🇰 🇱🇰</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Quick Bar (Call Now + View Order) -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-charcoal border-t-2 border-bvbYellow p-2.5 flex items-center gap-2.5 shadow-2xl">
+    <a href="tel:+491701234567" class="flex-1 py-3 rounded-xl bg-bdGreen text-white font-extrabold text-sm flex items-center justify-center gap-2 border border-emerald-400">
+      <i class="ph-fill ph-phone-call text-bvbYellow text-lg"></i>
+      <span data-i18n="btnCallNow">Call Now</span>
+    </a>
+    <button onclick="toggleCart(true)" class="flex-1 py-3 rounded-xl bg-bvbYellow text-charcoal font-extrabold text-sm flex items-center justify-center gap-2">
+      <i class="ph-fill ph-shopping-bag-open text-lg"></i>
+      <span data-i18n="btnCart">My Order</span>
+      <span id="mobile-cart-badge" class="px-2 py-0.5 rounded-full bg-bdRed text-white text-xs font-extrabold">0</span>
+    </button>
+  </div>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/70 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 max-w-full w-full sm:w-[460px] bg-cream border-l-2 border-charcoal shadow-2xl flex flex-col z-10">
+      
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-charcoal text-white flex items-center justify-between border-b-2 border-bvbYellow">
+        <div class="flex items-center gap-2.5">
+          <i class="ph-fill ph-shopping-bag-open text-2xl text-bvbYellow"></i>
+          <div>
+            <h3 class="font-extrabold text-lg leading-none" data-i18n="cartDrawerTitle">Your Takeaway Order</h3>
+            <span class="font-bangla text-xs text-bvbYellow">পুনমের রান্নাঘর • অর্ডার তালিকা</span>
+          </div>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-zinc-800 text-white hover:bg-bdRed transition-colors">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Promo Code Input -->
+        <div id="promo-box" class="hidden bg-warmSand p-3.5 rounded-2xl border-2 border-charcoal/20">
+          <label class="block text-xs font-extrabold text-charcoal uppercase mb-1.5" data-i18n="promoLabel">Student Promo Code (Try: TUDORTMUND)</label>
+          <div class="flex gap-2">
+            <input type="text" id="promo-input" placeholder="TUDORTMUND" class="flex-1 px-3 py-2 rounded-xl bg-white border-2 border-charcoal text-sm font-bold uppercase focus:outline-none" />
+            <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-charcoal text-bvbYellow font-extrabold text-xs hover:bg-bdGreen hover:text-white transition-colors">
+              <span data-i18n="applyBtn">Apply</span>
+            </button>
+          </div>
+          <p id="promo-feedback" class="text-xs font-bold mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div id="cart-summary-box" class="hidden bg-white p-4 rounded-2xl border-2 border-charcoal space-y-2 text-sm">
+          <div class="flex justify-between text-zinc-600">
+            <span data-i18n="subtotalLabel">Subtotal</span>
+            <span id="cart-subtotal" class="font-bold text-charcoal">€0.00</span>
+          </div>
+          <div id="discount-row" class="hidden flex justify-between text-bdGreen font-bold">
+            <span>Student Discount (10%)</span>
+            <span id="cart-discount">-€0.00</span>
+          </div>
+          <div class="flex justify-between text-zinc-600">
+            <span data-i18n="deliveryFeeLabel">Delivery / Pickup</span>
+            <span id="cart-delivery-fee" class="font-bold text-charcoal">€0.00</span>
+          </div>
+          <div class="border-t-2 border-dashed border-charcoal/20 pt-2 flex justify-between text-base font-extrabold text-charcoal">
+            <span data-i18n="totalLabel">Total (incl. VAT)</span>
+            <span id="cart-total" class="text-terracotta text-lg">€0.00</span>
+          </div>
+        </div>
+
+        <!-- Customer Checkout Details Form -->
+        <form id="checkout-form" onsubmit="event.preventDefault();" class="hidden space-y-3 bg-white p-4 rounded-2xl border-2 border-charcoal">
+          <h4 class="font-extrabold text-sm text-charcoal uppercase tracking-wide flex items-center gap-1.5">
+            <i class="ph-fill ph-map-pin text-terracotta text-base"></i>
+            <span data-i18n="deliveryDetailsTitle">Delivery / Pickup Details</span>
+          </h4>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-700 mb-1" data-i18n="zoneSelectLabel">Dortmund Zone / Pickup</label>
+            <select id="delivery-zone-select" onchange="updateCartUI()" class="w-full px-3 py-2.5 rounded-xl bg-warmSand border-2 border-charcoal text-xs sm:text-sm font-bold text-charcoal">
+              <option value="pickup" data-fee="0">🏪 Self-Pickup (Barop / TU Dortmund) — FREE</option>
+              <option value="tu-dorm" data-fee="1.5">🎓 TU Dortmund / Eichlinghofen Dorms — €1.50 (Free €15+)</option>
+              <option value="barop" data-fee="1.5">🚲 Barop / Hombruch (44225) — €1.50 (Free €15+)</option>
+              <option value="city" data-fee="2.5">🏙️ Dortmund Hbf / Innenstadt / Nordstadt — €2.50</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1" data-i18n="nameLabel">Your Name *</label>
+              <input type="text" id="cust-name" required placeholder="e.g. Tanvir / Priya" class="w-full px-3 py-2 rounded-xl bg-cream border-2 border-charcoal text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1" data-i18n="phoneLabel">Phone / WhatsApp *</label>
+              <input type="tel" id="cust-phone" required placeholder="+49 176 ..." class="w-full px-3 py-2 rounded-xl bg-cream border-2 border-charcoal text-sm font-medium" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-700 mb-1" data-i18n="addressLabel">Dorm Room / Street Address in Dortmund</label>
+            <input type="text" id="cust-address" placeholder="e.g. Meitnerweg 8, Zi. 204, 44227 Dortmund" class="w-full px-3 py-2 rounded-xl bg-cream border-2 border-charcoal text-sm font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-700 mb-1" data-i18n="paymentLabel">Payment Method</label>
+            <select id="payment-method" class="w-full px-3 py-2 rounded-xl bg-cream border-2 border-charcoal text-sm font-bold">
+              <option value="Cash on Delivery / Pickup">💶 Cash on Delivery / Pickup</option>
+              <option value="PayPal Friends / Instant">🅿️ PayPal (Pay on Confirmation)</option>
+              <option value="SEPA / Instant Bank Transfer">🏦 German Bank Transfer (Echtzeit)</option>
+            </select>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Drawer Footer Checkout Buttons -->
+      <div id="cart-footer-actions" class="hidden p-4 bg-warmSand border-t-2 border-charcoal space-y-2.5">
+        <button onclick="placeOrderWhatsApp()" class="btn-tactile w-full py-3.5 rounded-xl bg-bdGreen text-white border-2 border-charcoal shadow-pop-sm font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-emerald-800">
+          <i class="ph-fill ph-whatsapp-logo text-xl text-bvbYellow"></i>
+          <span data-i18n="btnOrderWhatsapp">Place Order via WhatsApp</span>
+        </button>
+        <button onclick="placeDemoOrder()" class="btn-tactile w-full py-3 rounded-xl bg-bvbYellow text-charcoal border-2 border-charcoal shadow-pop-sm font-extrabold text-sm flex items-center justify-center gap-2 hover:bg-amber-300">
+          <i class="ph-fill ph-receipt text-lg"></i>
+          <span data-i18n="btnOrderDemo">Instant Demo Order Receipt</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Order Confirmation Receipt Modal -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeReceiptModal()" class="fixed inset-0 bg-charcoal/80 backdrop-blur-xs"></div>
+    <div class="relative bg-cream border-2 border-charcoal rounded-3xl max-w-md w-full p-6 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-bdGreen text-bvbYellow border-2 border-charcoal mx-auto flex items-center justify-center text-3xl shadow-pop-sm mb-3">
+          ✅
+        </div>
+        <span class="px-3 py-1 rounded-full bg-bvbYellow text-charcoal text-xs font-extrabold border border-charcoal">
+          ORDER #PR-<span id="receipt-order-id">4422</span>
+        </span>
+        <h3 class="text-2xl font-extrabold text-charcoal mt-2" data-i18n="receiptTitle">Order Received!</h3>
+        <p class="font-bangla text-lg font-bold text-terracotta">ধন্যবাদ! আপনার অর্ডার গৃহীত হয়েছে</p>
+        <p class="text-xs text-zinc-600 mt-1" id="receipt-eta">Estimated prep & Dortmund delivery: 30–40 mins</p>
+      </div>
+
+      <div id="receipt-details" class="mt-4 bg-white rounded-2xl border-2 border-charcoal p-4 text-xs sm:text-sm space-y-2">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div class="mt-5 flex flex-col gap-2.5">
+        <a id="receipt-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="btn-tactile w-full py-3 rounded-xl bg-bdGreen text-white border-2 border-charcoal font-extrabold text-sm flex items-center justify-center gap-2">
+          <i class="ph-fill ph-whatsapp-logo text-lg text-bvbYellow"></i>
+          <span>Open in WhatsApp Now</span>
+        </a>
+        <button onclick="closeReceiptModal()" class="w-full py-2.5 rounded-xl bg-zinc-200 text-charcoal font-bold text-sm hover:bg-zinc-300">
+          Close Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-charcoal text-bvbYellow border-2 border-bvbYellow px-5 py-3 rounded-2xl shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2.5 whitespace-nowrap">
+      <i class="ph-fill ph-check-circle text-lg text-emerald-400"></i>
+      <span id="toast-message">Added to your order!</span>
+    </div>
+  </div>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    // ==========================================
+    // 1. BILINGUAL DICTIONARY (ENGLISH / BANGLA)
+    // ==========================================
+    const i18n = {
+      en: {
+        topBannerHalal: "100% Halal Homemade Kitchen • Dortmund",
+        topBannerPromo: '🎓 Student Code: <strong class="text-bvbYellow bg-zinc-800 px-2 py-0.5 rounded border border-bvbYellow/40">TUDORTMUND</strong> (10% OFF)',
+        topBannerDelivery: "Free Dorm Delivery on Orders €15+",
+        navMenu: "Menu & Prices",
+        navCombos: "Student Combos",
+        navDelivery: "Dortmund Delivery",
+        navContact: "Hours & Contact",
+        btnCallNow: "Call Now",
+        btnCart: "My Order",
+        heroBadge: "For Desi Students & Families in Dortmund",
+        heroTitleMain: "Taste of Home in the Heart of Dortmund",
+        heroSubtitle: "Craving authentic Bangladeshi Beef Biryani, Tehari, Shorshe Ilish, Rui Fish Bhuna, Bhorta-Bhat, crispy Singara, or hot Jilapi after lectures at TU Dortmund? Freshly cooked daily with 100% Halal ingredients at student-friendly Euro prices.",
+        heroCtaOrder: "Order Now (Menu & Prices)",
+        heroCtaCall: "Call Now",
+        trustHalal: "100% Halal",
+        trustHalalSub: "Certified Meat",
+        trustStudent: "From €2.50",
+        trustStudentSub: "Student Budget",
+        trustDorm: "TU Dorm Drop",
+        trustDormSub: "Barop & Eichlinghofen",
+        trustFresh: "Cooked Daily",
+        trustFreshSub: "Zero Frozen Curries",
+        heroCardBadge: "Today's Kitchen Special",
+        heroSpecialTitle: "Dhakaiya Beef Biryani, Fish & Singara-Jilapi",
+        heroSpecialNote: "Hot Takeaway & Delivery",
+        quickItem1: "Old Dhaka Beef Biryani & Borhani",
+        quickItem2: "Rui Fish Bhuna & Bhorta-Bhat",
+        comboEyebrow: "TU Dortmund & FH Dortmund Student Deals",
+        comboHeading: "Semester Saver Meal Boxes",
+        comboPromoHint: 'Use code <strong class="text-bvbYellow">TUDORTMUND</strong> in cart for 10% off!',
+        combo1Title: "Bangla Student Comfort Thali",
+        combo1Desc: "Steamed Miniket rice, thick masoor dal, spicy mashed potato (Aloo Bhorta), brinjal bhorta, and masala egg bhuna.",
+        combo2Title: "Old Dhaka Beef Biryani Box",
+        combo2Desc: "Fragrant Chinigura rice slow-cooked with tender halal beef chunks, spiced potato, boiled egg & mint Borhani.",
+        combo3Title: "Singara, Jilapi & Cha Adda Box",
+        combo3Desc: "2 Crispy Aloo Singaras, 3 Golden Jilapis, 6 Fuchkas with tamarind water & 1 cup hot Elaichi Masala Chai.",
+        addComboBtn: "Add Box to Order",
+        menuEyebrow: "Freshly Prepared Daily • Transparent Euro (€) Prices",
+        menuHeading: "Takeaway Menu & Price List",
+        filterVeg: "Veg Only",
+        emptySearchTitle: "No matching dishes found",
+        emptySearchSub: "Try searching for Beef Biryani, Ilish, Rui Fish, Singara, Jilapi, or reset filters.",
+        resetFiltersBtn: "Show All Dishes",
+        deliveryHeading: "Campus & Dormitory Delivery Zones",
+        deliverySub: "We deliver hot takeaway boxes directly to major student dormitories and neighborhoods across Dortmund, or you can pick up fresh near Barop / TU Dortmund.",
+        zone1Desc: "Meitnerweg, Vogelpothsweg, Emil-Figge-Straße & student dormitories.",
+        zone2Desc: "Fast delivery near Barop Parkhaus, Hombruch Marktplatz & S-Bahn stops.",
+        zone3Desc: "City Center, Kampstraße, Kreuzviertel, Möllerbrücke & Nordstadt.",
+        zone4Title: "Self-Pickup (Free)",
+        zone4Desc: "Pick up your hot meal directly from our kitchen within 20–25 mins of ordering.",
+        footerAbout: "Homemade Bangladeshi, Indian, Pakistani & Sri Lankan takeaway kitchen serving students and families in Dortmund with love, hygiene, and authentic spices.",
+        footerHoursTitle: "Kitchen & Takeaway Hours",
+        hoursMonFri: "Mon – Fri (Lunch & Dinner)",
+        hoursSatSun: "Sat – Sun (Weekend Feast)",
+        hoursKacchi: "Friday Special Kacchi Pre-order:",
+        footerContactTitle: "Order by Phone or WhatsApp",
+        footerContactSub: "Need catering for a student gathering, Eid, Puja, or birthday in Dortmund? Call us directly!",
+        cartDrawerTitle: "Your Takeaway Order",
+        promoLabel: "Student Promo Code (Try: TUDORTMUND)",
+        applyBtn: "Apply",
+        subtotalLabel: "Subtotal",
+        deliveryFeeLabel: "Delivery / Pickup",
+        totalLabel: "Total (incl. VAT)",
+        deliveryDetailsTitle: "Delivery / Pickup Details",
+        zoneSelectLabel: "Dortmund Zone / Pickup",
+        nameLabel: "Your Name *",
+        phoneLabel: "Phone / WhatsApp *",
+        addressLabel: "Dorm Room / Street Address in Dortmund",
+        paymentLabel: "Payment Method",
+        btnOrderWhatsapp: "Place Order via WhatsApp",
+        btnOrderDemo: "Instant Demo Order Receipt",
+        receiptTitle: "Order Received!",
+        addToCart: "Add to Order"
+      },
+      bn: {
+        topBannerHalal: "১০০% হালাল ঘরোয়া রান্নাঘর • ডর্টমুন্ড",
+        topBannerPromo: '🎓 স্টুডেন্ট কোড: <strong class="text-bvbYellow bg-zinc-800 px-2 py-0.5 rounded border border-bvbYellow/40">TUDORTMUND</strong> (১০% ছাড়)',
+        topBannerDelivery: "€১৫+ অর্ডারে স্টুডেন্ট ডর্মে ফ্রি ডেলিভারি",
+        navMenu: "মেনু ও দাম",
+        navCombos: "স্টুডেন্ট কম্বো",
+        navDelivery: "ডেলিভারি এলাকা",
+        navContact: "সময় ও যোগাযোগ",
+        btnCallNow: "কল করুন",
+        btnCart: "আমার অর্ডার",
+        heroBadge: "ডর্টমুন্ডের বাঙালি, ভারতীয়, পাকিস্তানি ও শ্রীলঙ্কানদের জন্য",
+        heroTitleMain: "ডর্টমুন্ডের বুকে মায়ের হাতের ঘরের স্বাদ",
+        heroSubtitle: "টিইউ ডর্টমুন্ডের ক্লাস শেষে গরুর বিফ বিরিয়ানি, তেহারি, সর্ষে ইলিশ, রুই মাছ ভুনা, ভর্তা-ভাত, গরম সিঙ্গারা বা মচমচে জিলাপি খেতে ইচ্ছে করছে? প্রতিদিন টাটকা ও ১০০% হালাল উপকরণে তৈরি খাবার এখন সাশ্রয়ী ইউরোর দামে।",
+        heroCtaOrder: "অর্ডার করুন (মেনু ও দাম)",
+        heroCtaCall: "এখনই কল করুন",
+        trustHalal: "১০০% হালাল",
+        trustHalalSub: "সার্টিফাইড মাংস",
+        trustStudent: "মাত্র €২.৫০ থেকে",
+        trustStudentSub: "স্টুডেন্ট বাজেট",
+        trustDorm: "ডর্ম ডেলিভারি",
+        trustDormSub: "বারপ ও আইখলিংহোফেন",
+        trustFresh: "প্রতিদিন টাটকা",
+        trustFreshSub: "ঘরোয়া রান্না",
+        heroCardBadge: "আজকের স্পেশাল মেনু",
+        heroSpecialTitle: "ঢাকাইয়া বিফ বিরিয়ানি, মাছ ও সিঙ্গারা-জিলাপি",
+        heroSpecialNote: "হট টেকঅ্যাওয়ে ও ডেলিভারি",
+        quickItem1: "পুরান ঢাকার বিফ বিরিয়ানি ও বোরহানি",
+        quickItem2: "রুই মাছ ভুনা, ডাল ও ভর্তা-ভাত",
+        comboEyebrow: "টিইউ ডর্টমুন্ড ও এফএইচ ডর্টমুন্ড স্টুডেন্ট অফার",
+        comboHeading: "সেমিস্টার সেভার মিল বক্স",
+        comboPromoHint: 'কার্টে <strong class="text-bvbYellow">TUDORTMUND</strong> কোড ব্যবহার করে ১০% ছাড় নিন!',
+        combo1Title: "বাঙালি স্টুডেন্ট কমফোর্ট থালি",
+        combo1Desc: "গরম মিনিকেট ভাত, ঘন মসুর ডাল, ঝাল আলু ভর্তা, বেগুন ভর্তা এবং মসলা ডিম ভুনা।",
+        combo2Title: "পুরান ঢাকার বিফ বিরিয়ানি বক্স",
+        combo2Desc: "সুগন্ধি চিনিগুঁড়া চালে রান্না করা নরম গরুর মাংসের বিরিয়ানি, আলু, ডিম ও স্পেশাল বোরহানি।",
+        combo3Title: "সিঙ্গারা, জিলাপি ও চা আড্ডা বক্স",
+        combo3Desc: "২টি গরম আলু সিঙ্গারা, ৩টি মচমচে জিলাপি, ৬টি ফুচকা (তেঁতুল টকসহ) ও ১ কাপ এলাচ মসলা চা।",
+        addComboBtn: "অর্ডারে যোগ করুন",
+        menuEyebrow: "প্রতিদিন টাটকা রান্না • সাশ্রয়ী ইউরো (€) মূল্য তালিকা",
+        menuHeading: "টেকঅ্যাওয়ে মেনু ও মূল্য তালিকা",
+        filterVeg: "শুধু নিরামিষ (Veg)",
+        emptySearchTitle: "কোনো খাবার খুঁজে পাওয়া যায়নি",
+        emptySearchSub: "বিফ বিরিয়ানি, ইলিশ, রুই মাছ, সিঙ্গারা বা জিলাপি লিখে আবার খুঁজুন।",
+        resetFiltersBtn: "সব খাবার দেখুন",
+        deliveryHeading: "ক্যাম্পাস ও ডর্মিটরি ডেলিভারি এলাকা",
+        deliverySub: "আমরা ডর্টমুন্ডের প্রধান স্টুডেন্ট ডর্মিটরি ও আবাসিক এলাকায় গরম খাবার পৌঁছে দিই, অথবা আপনি বারপ থেকে সরাসরি পিকআপ করতে পারেন।",
+        zone1Desc: "মাইটনারওয়েগ, ভোগেলপোথসওয়েগ, এমিল-ফিগে-স্ট্রাসে ও স্টুডেন্ট ডর্ম।",
+        zone2Desc: "বারপ পার্কহাউস, হোমব্রুখ মার্কেটপ্লাৎজ ও এস-বান স্টেশনের কাছে দ্রুত ডেলিভারি।",
+        zone3Desc: "সিটি সেন্টার, কাম্পস্ট্রাসে, ক্রয়েৎসভিয়ার্টেল ও নর্ডস্টাড।",
+        zone4Title: "সেলফ-পিকআপ (ফ্রি)",
+        zone4Desc: "অর্ডারের ২০–২৫ মিনিটের মধ্যে আমাদের রান্নাঘর থেকে গরম খাবার সংগ্রহ করুন।",
+        footerAbout: "ডর্টমুন্ডে বসবাসরত শিক্ষার্থী ও পরিবারগুলোর জন্য ভালোবাসা, পরিচ্ছন্নতা এবং খাঁটি মসলায় তৈরি বাংলাদেশি, ভারতীয়, পাকিস্তানি ও শ্রীলঙ্কান ঘরোয়া রান্নাঘর।",
+        footerHoursTitle: "রান্নাঘর খোলা থাকার সময়",
+        hoursMonFri: "সোম – শুক্র (দুপুর ও রাত)",
+        hoursSatSun: "শনি – রবি (উইকেন্ড স্পেশাল)",
+        hoursKacchi: "শুক্রবারের কাচ্চি প্রি-অর্ডার:",
+        footerContactTitle: "ফোন বা হোয়াটসঅ্যাপে অর্ডার",
+        footerContactSub: "ডর্টমুন্ডে স্টুডেন্ট গেট-টুগেদার, ঈদ, পূজা বা জন্মদিনের ক্যাটারিংয়ের জন্য সরাসরি কল করুন!",
+        cartDrawerTitle: "আপনার টেকঅ্যাওয়ে অর্ডার",
+        promoLabel: "স্টুডেন্ট প্রোমো কোড (লিখুন: TUDORTMUND)",
+        applyBtn: "প্রয়োগ করুন",
+        subtotalLabel: "মোট মূল্য",
+        deliveryFeeLabel: "ডেলিভারি / পিকআপ",
+        totalLabel: "সর্বমোট (ভ্যাটসহ)",
+        deliveryDetailsTitle: "ডেলিভারি / পিকআপ তথ্য",
+        zoneSelectLabel: "ডর্টমুন্ড এলাকা / পিকআপ",
+        nameLabel: "আপনার নাম *",
+        phoneLabel: "ফোন / হোয়াটসঅ্যাপ *",
+        addressLabel: "ডর্ম রুম / ডর্টমুন্ডের ঠিকানা",
+        paymentLabel: "পেমেন্ট পদ্ধতি",
+        btnOrderWhatsapp: "হোয়াটসঅ্যাপে অর্ডার পাঠান",
+        btnOrderDemo: "ইনস্ট্যান্ট ডেমো রিসিট দেখুন",
+        receiptTitle: "অর্ডার গৃহীত হয়েছে!",
+        addToCart: "অর্ডার করুন"
+      }
+    };
+
+    // ==========================================
+    // 2. MENU CATALOG (BEEF BIRYANI, FISH, SINGARA, JILAPI & MORE)
+    // ==========================================
+    const menuItems = [
+      {
+        id: 'beef-biryani',
+        category: 'rice-beef',
+        origin: '🇧🇩 Old Dhaka',
+        nameEn: 'Old Dhaka Beef Biryani & Borhani',
+        nameBn: 'পুরান ঢাকার শাহী বিফ বিরিয়ানি ও বোরহানি',
+        descEn: 'Aromatic Chinigura rice slow-cooked with tender halal beef chunks, spiced potato, boiled egg & mint Borhani.',
+        descBn: 'সুগন্ধি চিনিগুঁড়া চালে রান্না করা নরম গরুর মাংসের বিরিয়ানি, আলু, ডিম ও স্পেশাল বোরহানি।',
+        price: 8.50,
+        emoji: '🍛',
+        gradient: 'from-terracotta to-bdRed',
+        tags: ['Bestseller', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'beef-tehari',
+        category: 'rice-beef',
+        origin: '🇧🇩 Dhaka',
+        nameEn: 'Dhakaiya Mustard Beef Tehari',
+        nameBn: 'ঢাকাইয়া সরিষার তেলের বিফ তেহারি',
+        descEn: 'Traditional Old Dhaka beef tehari cooked with pure mustard oil, small tender beef cubes, green chilies & salad.',
+        descBn: 'খাঁটি সরিষার তেলে রান্না করা ছোট টুকরো গরুর মাংসের তেহারি, কাঁচা মরিচ ও সালাদ।',
+        price: 7.90,
+        emoji: '🥘',
+        gradient: 'from-amber-600 to-charcoal',
+        tags: ['Student Favorite', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'shorshe-ilish',
+        category: 'fish',
+        origin: '🇧🇩 Padma Special',
+        nameEn: 'Shorshe Ilish (Hilsa in Mustard Gravy) & Rice',
+        nameBn: 'সর্ষে ইলিশ ও গরম সাদা ভাত',
+        descEn: 'Authentic Hilsa fish steak simmered in pungent yellow-black mustard paste, green chilies & mustard oil with steamed rice.',
+        descBn: 'সরিষা বাটা, কাঁচা মরিচ ও খাঁটি সরিষার তেলে রান্না করা ঐতিহ্যবাহী সর্ষে ইলিশ ও গরম ভাত।',
+        price: 10.50,
+        emoji: '🐟',
+        gradient: 'from-bvbYellow via-amber-500 to-bdGreen',
+        tags: ['Bangla Classic', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'rui-fish-bhuna',
+        category: 'fish',
+        origin: '🇧🇩 Homemade',
+        nameEn: 'Rui Fish Bhuna & Bhorta-Bhat',
+        nameBn: 'রুই মাছ ভুনা, ডাল ও আলু ভর্তা-ভাত',
+        descEn: 'Pan-seared Rohu (Rui) fish cooked in rich onion-tomato-coriander masala, served with steamed rice, dal & aloo bhorta.',
+        descBn: 'পেঁয়াজ-টমেটো-ধনেপাতার ঘন মসলায় রুই মাছ ভুনা, সাথে গরম ভাত, মসুর ডাল ও আলু ভর্তা।',
+        price: 8.20,
+        emoji: '🐠',
+        gradient: 'from-bdGreen to-teal-700',
+        tags: ['Daily Fresh', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'crispy-fish-fry',
+        category: 'fish',
+        origin: '🇧🇩🇮🇳 Coastal',
+        nameEn: 'Masala Crispy Fish Fry (2 Pcs) + Rice/Roti',
+        nameBn: 'মসলাদার মচমচে মাছ ভাজা (২ পিস) ও ভাত/রুটি',
+        descEn: 'Tilapia / Rupchanda style fillets marinated in turmeric, chili, garlic & lemon, pan-fried crisp with onions & steamed rice.',
+        descBn: 'হলুদ, মরিচ, রসুন ও লেবুর রসে ম্যারিনেট করা মচমচে ভাজা মাছ, ভাজা পেঁয়াজ ও গরম ভাত।',
+        price: 7.50,
+        emoji: '🐡',
+        gradient: 'from-orange-500 to-terracotta',
+        tags: ['Crispy', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'beef-bhuna-rice',
+        category: 'rice-beef',
+        origin: '🇧🇩 Bangladesh',
+        nameEn: 'Kala Bhuna / Beef Bhuna & Rice',
+        nameBn: 'গরুর মাংসের ভুনা ও সাদা ভাত',
+        descEn: 'Slow-roasted Bangladeshi spiced halal beef curry served with steamed Miniket rice, dal and fresh cucumber salad.',
+        descBn: 'দেশি মসলায় কষানো গরুর মাংসের ভুনা, সাথে গরম মিনিকেট ভাত, ডাল ও সালাদ।',
+        price: 8.90,
+        emoji: '🍖',
+        gradient: 'from-red-700 to-charcoal',
+        tags: ['Spicy', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'student-thali',
+        category: 'rice-beef',
+        origin: '🇧🇩 Student Saver',
+        nameEn: 'Student Dal-Bhat-Bhorta Thali',
+        nameBn: 'স্টুডেন্ট ডাল-ভাত-ভর্তা থালি',
+        descEn: 'Steamed Miniket rice, thick masoor dal, spicy Aloo Bhorta, Begun Bhorta & masala egg bhuna.',
+        descBn: 'গরম মিনিকেট ভাত, ঘন মসুর ডাল, ঝাল আলু ভর্তা, বেগুন ভর্তা ও ডিম ভুনা।',
+        price: 5.50,
+        emoji: '🍱',
+        gradient: 'from-amber-400 to-orange-500',
+        tags: ['Student Special', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'chicken-roast-polao',
+        category: 'rice-beef',
+        origin: '🇧🇩 Biyebari Style',
+        nameEn: 'Biye Bari Chicken Roast & Polao',
+        nameBn: 'বিয়ে বাড়ির চিকেন রোস্ট ও শাহী পোলাও',
+        descEn: 'Aromatic Kalijeera polao paired with rich yogurt-nut spiced halal chicken leg roast, boiled egg & salad.',
+        descBn: 'সুগন্ধি কালিজিরা পোলাওয়ের সাথে শাহী চিকেন রোস্ট, সেদ্ধ ডিম ও সালাদ।',
+        price: 8.40,
+        emoji: '🍗',
+        gradient: 'from-amber-500 to-terracotta',
+        tags: ['Festive', 'Halal'],
+        veg: false
+      },
+      {
+        id: 'crispy-singara',
+        category: 'snacks-sweets',
+        origin: '🇧🇩 Tea Time',
+        nameEn: 'Dhakaiya Crispy Aloo Singara (4 Pcs)',
+        nameBn: 'ঢাকাইয়া গরম আলু-বাদাম সিঙ্গারা (৪ পিস)',
+        descEn: 'Flaky, golden-fried Bengali pastry pockets stuffed with spiced diced potatoes, roasted peanuts & panch phoron, served with chutney.',
+        descBn: 'পাঁচফোড়ন, আলু ও ভাজা চিনাবাদামের পুর ভরা মচমচে গরম সিঙ্গারা, সাথে তেঁতুল-পুদিনা চাটনি।',
+        price: 3.90,
+        emoji: '🔺',
+        gradient: 'from-yellow-400 to-amber-600',
+        tags: ['100% Veg', 'Hot Snack'],
+        veg: true
+      },
+      {
+        id: 'golden-jilapi',
+        category: 'snacks-sweets',
+        origin: '🇧🇩 Old Dhaka',
+        nameEn: 'Crispy Shahi Jilapi / Jalebi (250g)',
+        nameBn: 'পুরান ঢাকার মচমচে শাহী জিলাপি (২৫০ গ্রাম)',
+        descEn: 'Freshly fried crispy coils soaked in warm saffron-cardamom sugar syrup — perfect with evening tea or after biryani.',
+        descBn: 'জাফরান ও এলাচ সুগন্ধি শিরায় ভেজানো গরম ও মচমচে শাহী জিলাপি।',
+        price: 4.50,
+        emoji: '🥨',
+        gradient: 'from-orange-400 to-amber-600',
+        tags: ['100% Veg', 'Fresh Sweet'],
+        veg: true
+      },
+      {
+        id: 'fuchka-chotpoti',
+        category: 'snacks-sweets',
+        origin: '🇧🇩🇮🇳 Street Food',
+        nameEn: 'Dhakaiya Fuchka & Chotpoti Combo',
+        nameBn: 'ঢাকাইয়া ঝাল ফুচকা (৮ পিস) ও চটপটি বক্স',
+        descEn: 'Crispy fuchkas stuffed with spiced chickpeas & potatoes, served with tangy tamarind tok and a mini cup of warm chotpoti.',
+        descBn: 'মচমচে ফুচকা, তেঁতুলের টক পানি এবং সাথে এক কাপ গরম ঝাল চটপটি।',
+        price: 5.50,
+        emoji: '🥟',
+        gradient: 'from-amber-400 to-terracotta',
+        tags: ['100% Veg', 'Tangy'],
+        veg: true
+      },
+      {
+        id: 'adda-snack-box',
+        category: 'snacks-sweets',
+        origin: '🇧🇩🇵🇰🇮🇳 Adda Box',
+        nameEn: 'Singara, Jilapi & Masala Cha Adda Box',
+        nameBn: 'সিঙ্গারা, জিলাপি, ফুচকা ও মসলা চা বক্স',
+        descEn: '2 Crispy Aloo Singaras, 3 Golden Jilapis, 6 Fuchkas with tamarind water & 1 cup hot Elaichi Masala Chai.',
+        descBn: '২টি গরম সিঙ্গারা, ৩টি মচমচে জিলাপি, ৬টি ফুচকা ও ১ কাপ এলাচ মসলা চা।',
+        price: 6.50,
+        emoji: '☕',
+        gradient: 'from-terracotta to-amber-700',
+        tags: ['100% Veg', 'Exam Night'],
+        veg: true
+      },
+      {
+        id: 'mishti-doi-rasmalai',
+        category: 'snacks-sweets',
+        origin: '🇧🇩 Bogura / Cumilla',
+        nameEn: 'Bogura Mishti Doi & Rasmalai Duo',
+        nameBn: 'বগুড়ার মিষ্টি দই ও কুমিল্লার রসমালাই',
+        descEn: 'Caramelized creamy sweet yogurt paired with soft cottage cheese dumplings in saffron milk.',
+        descBn: 'ঘন ক্যারামেল মিষ্টি দই ও জাফরান দুধে ভেজানো নরম রসমালাই।',
+        price: 4.50,
+        emoji: '🍮',
+        gradient: 'from-pink-500 to-rose-700',
+        tags: ['100% Veg', 'Dessert'],
+        veg: true
+      },
+      {
+        id: 'mango-lassi-borhani',
+        category: 'drinks',
+        origin: '🇧🇩🇮🇳🇵🇰 Chilled',
+        nameEn: 'Mango Lassi / Spicy Mint Borhani / Masala Cha',
+        nameBn: 'ম্যাঙ্গো লাচ্ছি / ঢাকাইয়া বোরহানি / মসলা চা',
+        descEn: 'Choose chilled Alphonso Mango Lassi, digestive mint-yogurt Borhani (best with Beef Biryani!), or hot Cardamom Milk Tea.',
+        descBn: 'ঠান্ডা ম্যাঙ্গো লাচ্ছি, বিফ বিরিয়ানির সাথে জমে ওঠা পুদিনা বোরহানি অথবা গরম এলাচ চা।',
+        price: 2.50,
+        emoji: '🥭',
+        gradient: 'from-yellow-400 to-emerald-600',
+        tags: ['100% Veg', 'Drink'],
+        veg: true
+      }
+    ];
+
+    const categories = [
+      { id: 'all', labelEn: 'All Dishes (14)', labelBn: 'সব খাবার (১৪)' },
+      { id: 'rice-beef', labelEn: '🍛 Rice & Beef Biryani', labelBn: '🍛 রাইস ও বিফ বিরিয়ানি' },
+      { id: 'fish', labelEn: '🐟 Fish Specials (মাছ)', labelBn: '🐟 মাছের স্পেশাল পদ' },
+      { id: 'snacks-sweets', labelEn: '🔺 Singara, Jilapi & Sweets', labelBn: '🔺 সিঙ্গারা, জিলাপি ও মিষ্টি' },
+      { id: 'drinks', labelEn: '🥭 Drinks & Cha', labelBn: '🥭 পানীয় ও চা' }
+    ];
+
+    // ==========================================
+    // 3. STATE MANAGEMENT
+    // ==========================================
+    let currentLang = 'en';
+    let selectedCategory = 'all';
+    let vegOnly = false;
+    let cart = {}; // { itemId: quantity }
+    let discountRate = 0;
+    let promoAppliedCode = '';
+
+    // ==========================================
+    // 4. LANGUAGE SWITCHER (ENGLISH <-> BANGLA)
+    // ==========================================
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'bn' : 'en';
+      document.documentElement.lang = currentLang;
+      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'বাংলা' : 'English';
+
+      // Update all static elements with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.innerHTML = i18n[currentLang][key];
+        }
+      });
+
+      // Update search placeholder
+      const searchInput = document.getElementById('menu-search');
+      searchInput.placeholder = currentLang === 'en'
+        ? 'Search Beef Biryani, Ilish, Rui, Singara, Jilapi...'
+        : 'বিফ বিরিয়ানি, ইলিশ, রুই, সিঙ্গারা বা জিলাপি খুঁজুন...';
+
+      renderCategoryTabs();
+      renderMenu();
+      updateCartUI();
+      showToast(currentLang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English');
+    }
+
+    // ==========================================
+    // 5. MENU RENDERING & FILTERING
+    // ==========================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat.id;
+        const label = currentLang === 'en' ? cat.labelEn : cat.labelBn;
+        return `
+          <button onclick="selectCategory('${cat.id}')"
+            class="btn-tactile shrink-0 px-4 py-2.5 rounded-xl border-2 border-charcoal text-xs sm:text-sm font-extrabold transition-colors ${
+              isActive
+                ? 'bg-charcoal text-bvbYellow shadow-pop-sm'
+                : 'bg-white text-charcoal hover:bg-bvbYellow/40'
+            }">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function toggleVegFilter() {
+      vegOnly = !vegOnly;
+      const btn = document.getElementById('veg-only-btn');
+      if (vegOnly) {
+        btn.classList.add('bg-bdGreen', 'text-white');
+        btn.classList.remove('bg-white', 'text-charcoal');
+      } else {
+        btn.classList.remove('bg-bdGreen', 'text-white');
+        btn.classList.add('bg-white', 'text-charcoal');
+      }
+      renderMenu();
+    }
+
+    function filterMenu() {
+      renderMenu();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'all';
+      vegOnly = false;
+      document.getElementById('menu-search').value = '';
+      const btn = document.getElementById('veg-only-btn');
+      btn.classList.remove('bg-bdGreen', 'text-white');
+      btn.classList.add('bg-white', 'text-charcoal');
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const emptyState = document.getElementById('empty-menu-state');
+      const query = document.getElementById('menu-search').value.trim().toLowerCase();
+
+      const filtered = menuItems.filter(item => {
+        const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
+        const matchesVeg = !vegOnly || item.veg;
+        const matchesSearch = !query ||
+          item.nameEn.toLowerCase().includes(query) ||
+          item.nameBn.toLowerCase().includes(query) ||
+          item.descEn.toLowerCase().includes(query) ||
+          item.origin.toLowerCase().includes(query);
+        return matchesCat && matchesVeg && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const primaryTitle = currentLang === 'en' ? item.nameEn : item.nameBn;
+        const secondaryTitle = currentLang === 'en' ? item.nameBn : item.nameEn;
+        const description = currentLang === 'en' ? item.descEn : item.descBn;
+        const addLabel = i18n[currentLang].addToCart;
+
+        return `
+          <div class="bg-white rounded-3xl border-2 border-charcoal shadow-card hover:shadow-pop transition-shadow flex flex-col justify-between overflow-hidden group">
+            <div>
+              <!-- Top Appetizing Gradient Header with Origin & Price Pill -->
+              <div class="relative h-36 bg-gradient-to-br ${item.gradient} p-4 flex items-center justify-between border-b-2 border-charcoal overflow-hidden">
+                <span class="self-start px-2.5 py-1 rounded-lg bg-charcoal/85 text-white text-xs font-bold backdrop-blur-xs">
+                  ${item.origin}
+                </span>
+
+                <div class="text-6xl transform group-hover:scale-110 transition-transform drop-shadow-md select-none">
+                  ${item.emoji}
+                </div>
+
+                <div class="self-end px-3 py-1.5 rounded-xl bg-bvbYellow text-charcoal border-2 border-charcoal font-extrabold text-base shadow-pop-sm">
+                  €${item.price.toFixed(2)}
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5">
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  ${item.tags.map(tag => `
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${
+                      tag.includes('Veg')
+                        ? 'bg-emerald-100 text-bdGreen border border-bdGreen/30'
+                        : 'bg-warmSand text-terracotta border border-terracotta/30'
+                    }">
+                      ${tag}
+                    </span>
+                  `).join('')}
+                </div>
+
+                <!-- Bilingual Dish Titles -->
+                <h3 class="text-lg font-extrabold text-charcoal leading-snug">
+                  ${primaryTitle}
+                </h3>
+                <p class="font-bangla text-sm font-bold text-terracotta mt-0.5">
+                  ${secondaryTitle}
+                </p>
+
+                <p class="text-xs sm:text-sm text-zinc-600 mt-2.5 leading-relaxed">
+                  ${description}
+                </p>
+              </div>
+            </div>
+
+            <!-- Add / Quantity Controls -->
+            <div class="px-5 pb-5 pt-2">
+              ${qty === 0 ? `
+                <button onclick="updateQuantity('${item.id}', 1)"
+                  class="btn-tactile w-full py-3 rounded-xl bg-charcoal text-bvbYellow border-2 border-charcoal font-extrabold text-sm flex items-center justify-center gap-2 hover:bg-terracotta hover:text-white">
+                  <i class="ph-bold ph-plus text-base"></i>
+                  <span>${addLabel} • €${item.price.toFixed(2)}</span>
+                </button>
+              ` : `
+                <div class="flex items-center justify-between bg-bvbYellow border-2 border-charcoal rounded-xl p-1">
+                  <button onclick="updateQuantity('${item.id}', -1)"
+                    class="w-10 h-10 rounded-lg bg-white border border-charcoal font-extrabold text-lg text-charcoal flex items-center justify-center hover:bg-red-100">
+                    −
+                  </button>
+                  <div class="text-center">
+                    <span class="font-extrabold text-base text-charcoal">${qty}</span>
+                    <span class="text-xs font-bold text-charcoal/80 ml-1">(€${(qty * item.price).toFixed(2)})</span>
+                  </div>
+                  <button onclick="updateQuantity('${item.id}', 1)"
+                    class="w-10 h-10 rounded-lg bg-charcoal text-bvbYellow font-extrabold text-lg flex items-center justify-center hover:bg-bdGreen hover:text-white">
+                    +
+                  </button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 6. CART & CHECKOUT LOGIC
+    // ==========================================
+    function quickAddById(itemId) {
+      updateQuantity(itemId, 1);
+    }
+
+    function updateQuantity(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+        if (delta > 0) {
+          const item = menuItems.find(m => m.id === itemId);
+          const itemName = currentLang === 'en' ? item.nameEn : item.nameBn;
+          showToast(currentLang === 'en' ? `Added "${itemName}" to order!` : `"${itemName}" অর্ডারে যোগ করা হয়েছে!`);
+        }
+      }
+      renderMenu();
+      updateCartUI();
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        updateCartUI();
+      } else {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const feedback = document.getElementById('promo-feedback');
+      feedback.classList.remove('hidden', 'text-bdGreen', 'text-bdRed');
+
+      if (code === 'TUDORTMUND' || code === 'PUNOM10') {
+        discountRate = 0.10;
+        promoAppliedCode = code;
+        feedback.textContent = currentLang === 'en'
+          ? `✅ Code ${code} applied! 10% Student Discount activated.`
+          : `✅ ${code} প্রয়োগ হয়েছে! ১০% স্টুডেন্ট ছাড় যুক্ত হয়েছে।`;
+        feedback.classList.add('text-bdGreen');
+      } else {
+        discountRate = 0;
+        promoAppliedCode = '';
+        feedback.textContent = currentLang === 'en'
+          ? '❌ Invalid code. Try TUDORTMUND for 10% student discount.'
+          : '❌ সঠিক কোড নয়। ১০% ছাড়ের জন্য TUDORTMUND লিখুন।';
+        feedback.classList.add('text-bdRed');
+      }
+      updateCartUI();
+    }
+
+    function calculateTotals() {
+      let subtotal = 0;
+      let totalCount = 0;
+      Object.entries(cart).forEach(([id, qty]) => {
+        const item = menuItems.find(m => m.id === id);
+        if (item) {
+          subtotal += item.price * qty;
+          totalCount += qty;
+        }
+      });
+
+      const discountAmount = subtotal * discountRate;
+      const afterDiscount = subtotal - discountAmount;
+
+      const zoneSelect = document.getElementById('delivery-zone-select');
+      const selectedOption = zoneSelect.options[zoneSelect.selectedIndex];
+      let baseFee = parseFloat(selectedOption.getAttribute('data-fee')) || 0;
+
+      // Free Dorm / Barop delivery on orders >= €15
+      if ((selectedOption.value === 'tu-dorm' || selectedOption.value === 'barop') && subtotal >= 15) {
+        baseFee = 0;
+      }
+
+      const total = subtotal > 0 ? afterDiscount + baseFee : 0;
+      return { subtotal, discountAmount, deliveryFee: baseFee, total, totalCount };
+    }
+
+    function updateCartUI() {
+      const { subtotal, discountAmount, deliveryFee, total, totalCount } = calculateTotals();
+
+      // Update Badges
+      document.getElementById('header-cart-count').textContent = totalCount;
+      document.getElementById('mobile-cart-badge').textContent = totalCount;
+
+      const itemsContainer = document.getElementById('cart-items-container');
+      const promoBox = document.getElementById('promo-box');
+      const summaryBox = document.getElementById('cart-summary-box');
+      const checkoutForm = document.getElementById('checkout-form');
+      const footerActions = document.getElementById('cart-footer-actions');
+
+      if (totalCount === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 px-4 bg-white rounded-2xl border-2 border-dashed border-charcoal/30">
+            <div class="text-5xl mb-3">🛍️</div>
+            <h4 class="font-extrabold text-lg text-charcoal">${currentLang === 'en' ? 'Your order bag is empty' : 'আপনার অর্ডার ব্যাগ খালি'}</h4>
+            <p class="text-xs text-zinc-500 mt-1">${currentLang === 'en' ? 'Add delicious Kacchi, Bhorta-Bhat, or Samosas from the menu!' : 'মেনু থেকে কাচ্চি, ভর্তা-ভাত বা সিঙ্গারা যোগ করুন!'}</p>
+            <button onclick="toggleCart(false)" class="btn-tactile mt-4 px-5 py-2.5 rounded-xl bg-bvbYellow border-2 border-charcoal font-extrabold text-xs">
+              ${currentLang === 'en' ? 'Browse Menu' : 'মেনু দেখুন'}
+            </button>
+          </div>
+        `;
+        promoBox.classList.add('hidden');
+        summaryBox.classList.add('hidden');
+        checkoutForm.classList.add('hidden');
+        footerActions.classList.add('hidden');
+        return;
+      }
+
+      // Render Selected Items
+      itemsContainer.innerHTML = Object.entries(cart).map(([id, qty]) => {
+        const item = menuItems.find(m => m.id === id);
+        if (!item) return '';
+        const title = currentLang === 'en' ? item.nameEn : item.nameBn;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border-2 border-charcoal">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl shrink-0">${item.emoji}</span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm text-charcoal truncate">${title}</div>
+                <div class="text-xs font-bold text-terracotta">€${item.price.toFixed(2)} × ${qty} = €${(item.price * qty).toFixed(2)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateQuantity('${id}', -1)" class="w-7 h-7 rounded-lg bg-warmSand border border-charcoal font-extrabold text-sm">−</button>
+              <span class="w-5 text-center font-extrabold text-xs">${qty}</span>
+              <button onclick="updateQuantity('${id}', 1)" class="w-7 h-7 rounded-lg bg-bvbYellow border border-charcoal font-extrabold text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      promoBox.classList.remove('hidden');
+      summaryBox.classList.remove('hidden');
+      checkoutForm.classList.remove('hidden');
+      footerActions.classList.remove('hidden');
+
+      document.getElementById('cart-subtotal').textContent = `€${subtotal.toFixed(2)}`;
+      const discountRow = document.getElementById('discount-row');
+      if (discountAmount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('cart-discount').textContent = `-€${discountAmount.toFixed(2)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      document.getElementById('cart-delivery-fee').textContent = deliveryFee === 0 ? 'FREE (€0.00)' : `€${deliveryFee.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `€${total.toFixed(2)}`;
+    }
+
+    function buildOrderSummaryText() {
+      const { subtotal, discountAmount, deliveryFee, total } = calculateTotals();
+      const name = document.getElementById('cust-name').value.trim() || 'Dortmund Student';
+      const phone = document.getElementById('cust-phone').value.trim() || 'Not provided';
+      const address = document.getElementById('cust-address').value.trim() || 'Self-Pickup at Kitchen';
+      const zoneSelect = document.getElementById('delivery-zone-select');
+      const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
+      const payment = document.getElementById('payment-method').value;
+
+      const lines = Object.entries(cart).map(([id, qty]) => {
+        const item = menuItems.find(m => m.id === id);
+        return `• ${qty}x ${item.nameEn} (€${(item.price * qty).toFixed(2)})`;
+      }).join('\n');
+
+      const message =
+        `🍛 *NEW ORDER — Punom's Rannaghor (পুনমের রান্নাঘর)*\n` +
+        `📍 Dortmund Takeaway Kitchen\n\n` +
+        `*Items:*\n${lines}\n\n` +
+        `Subtotal: €${subtotal.toFixed(2)}\n` +
+        (discountAmount > 0 ? `Promo (${promoAppliedCode}): -€${discountAmount.toFixed(2)}\n` : '') +
+        `Delivery/Pickup: ${deliveryFee === 0 ? 'FREE' : '€' + deliveryFee.toFixed(2)}\n` +
+        `*Total: €${total.toFixed(2)}*\n\n` +
+        `👤 *Customer:* ${name}\n` +
+        `📞 *Phone:* ${phone}\n` +
+        `🚲 *Zone:* ${zoneText}\n` +
+        `🏠 *Address:* ${address}\n` +
+        `💳 *Payment:* ${payment}`;
+
+      return { message, name, phone, address, zoneText, payment, total };
+    }
+
+    function placeOrderWhatsApp() {
+      const { message } = buildOrderSummaryText();
+      const waNumber = '491701234567';
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      placeDemoOrder(); // Also show receipt modal in UI as reliable preview/fallback
+    }
+
+    function placeDemoOrder() {
+      const { message, name, address, zoneText, payment, total } = buildOrderSummaryText();
+      const orderNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('receipt-order-id').textContent = orderNum;
+
+      const itemsListHtml = Object.entries(cart).map(([id, qty]) => {
+        const item = menuItems.find(m => m.id === id);
+        return `<div class="flex justify-between"><span>${qty}× ${item.nameEn}</span><span class="font-bold">€${(item.price * qty).toFixed(2)}</span></div>`;
+      }).join('');
+
+      document.getElementById('receipt-details').innerHTML = `
+        <div class="border-b border-zinc-200 pb-2 space-y-1">${itemsListHtml}</div>
+        <div class="flex justify-between font-extrabold text-base text-terracotta pt-1">
+          <span>Total Paid / Due</span>
+          <span>€${total.toFixed(2)}</span>
+        </div>
+        <div class="pt-2 border-t border-zinc-200 text-xs text-zinc-600 space-y-1">
+          <div><strong>Customer:</strong> ${name}</div>
+          <div><strong>Zone:</strong> ${zoneText}</div>
+          <div><strong>Address:</strong> ${address}</div>
+          <div><strong>Payment:</strong> ${payment}</div>
+        </div>
+      `;
+
+      const waUrl = `https://wa.me/491701234567?text=${encodeURIComponent(message)}`;
+      document.getElementById('receipt-wa-link').href = waUrl;
+
+      toggleCart(false);
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    function openDirectWhatsApp() {
+      const text = "Assalamu Alaikum / Hello Punom's Rannaghor Dortmund! I would like to ask about today's takeaway menu.";
+      window.open(`https://wa.me/491701234567?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==========================================
+    // 7. UTILITIES (CLIPBOARD & TOASTS)
+    // ==========================================
+    function copyPhoneNumber() {
+      const tempInput = document.createElement('input');
+      tempInput.value = '+49 170 1234567';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(currentLang === 'en' ? 'Phone copied: +49 170 1234567' : 'নম্বর কপি হয়েছে: +49 170 1234567');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryTabs();
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
