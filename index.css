@@ -1,0 +1,25 @@
+/* Responsive Mobile & Tablet Safeguards */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Smooth horizontal swipe for category tabs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent iOS/Android auto-zoom when tapping search or checkout inputs */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  button, a[role="button"] {
+    min-height: 44px;
+  }
+}

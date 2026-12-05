@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Punom's Rannaghor | পুনমের রান্নাঘর — Dortmund South Asian Takeaway</title>
   <meta name="description" content="Authentic Bangladeshi, Indian, Pakistani & Sri Lankan homemade takeaway in Dortmund. 100% Halal, Student-Friendly Prices (€), TU Dortmund & Dorm Delivery." />
   
@@ -1596,12 +1596,23 @@
       }, 2800);
     }
 
-    // Initialize on load
+// Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       renderCategoryTabs();
       renderMenu();
       updateCartUI();
     });
   </script>
+
+  <!-- Mobile Bottom Action Bar (Visible only on phones/small tablets) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-zinc-900 text-white border-t border-yellow-400/30 px-3 py-2 flex items-center gap-2 shadow-2xl">
+    <a href="tel:+491701234567" class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-yellow-400 font-semibold text-sm py-2.5 px-3 rounded-xl text-center border border-yellow-400/40">
+      📞 Call Now
+    </a>
+    <button onclick="toggleCart()" class="flex-[1.4] bg-yellow-400 text-zinc-950 font-bold text-sm py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow">
+      🛒 View Cart (<span id="mobile-cart-count">0</span>)
+    </button>
+  </div>
+
 </body>
 </html>
